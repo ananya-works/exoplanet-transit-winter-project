@@ -14,20 +14,20 @@ The work is based on the Exoplanet Transit Detection winter project by the Astro
 |---|---|---|
 | 00 — Python Crash Course | Python fundamentals and scientific computing practice | Completed |
 | 01 — Light Curve Inspection | Kepler-10 data exploration, TESS data analysis and pi Men target investigation | Completed |
-| 02 — Detrending and BLS | Transit signal search | Upcoming |
+| 02 — Detrending and BLS | Transit signal search | Completed |
 | 03 — Transit Fitting | Planet radius estimation and uncertainty analysis | Upcoming |
 | 04 — Injection–Recovery | Detection efficiency and completeness analysis | Upcoming |
 
-## Individual Target: pi Mensae
+## Individual Target: π Mensae
 
-For my individual target investigation, I selected pi Mensae (pi Men) and its transiting planet pi Men c.
+For my individual target investigation, I selected π Mensae (pi Men) and its transiting planet π Mensae c (pi Men c).
 
-- Mission: NASA TESS
-- Data source: SPOC pipeline
-- Sector: 1
-- Cadence: 120 seconds
-- Published orbital period: 6.2679 ± 0.00046 days
-- Published planet radius: 2.042 ± 0.050 Earth radii
+- **Mission:** NASA TESS
+- **Data source:** SPOC pipeline
+- **Sector:** 1
+- **Cadence:** 120 seconds
+- **Published orbital period:** 6.2679 ± 0.00046 days
+- **Published planet radius:** 2.042 ± 0.050 Earth radii
 
 ## Expected Transit Analysis
 
@@ -36,7 +36,7 @@ For my individual target investigation, I selected pi Mensae (pi Men) and its tr
 | Expected transit depth | 289.6 ppm |
 | Expected transit duration | 3.57 hours |
 | Observation span | 27.88 days |
-| Approximate transit opportunities | 4.4 |
+| Estimated orbital cycles covered | 4.4 |
 | Estimated noise | 125.5 ppm |
 | Expected SNR | 50.40 |
 
@@ -46,14 +46,40 @@ Reference: Huang, C. X., et al. (2018), *TESS Discovery of a Transiting Super-Ea
 
 ## Analysis Figures
 
-SAP and PDCSAP comparison
-![pi Men SAP and PDCSAP light curves](figures/pi_men_sap_pdcsap.png)
+### Notebook 01 — Light Curve Inspection and Transit Analysis
 
-Stellar variability
-![pi Men stellar variability](figures/pi_men_variability.png)
+- [SAP and PDCSAP light-curve comparison](../exoplanet-transit-winter-project/figures/pi_men_sap_pdcsap.png)
+- [Normalised stellar brightness over time](../exoplanet-transit-winter-project/figures/pi_men_variability.png)
+- [Lomb–Scargle periodogram](../exoplanet-transit-winter-project/figures/pi_men_periodogram.png)
 
-Lomb–Scargle periodogram
-![pi Men periodogram](figures/pi_men_periodogram.png)
+### Notebook 02 — Detrending and Transit Detection
+
+- [Kepler-10 raw BLS periodogram](../exoplanet-transit-winter-project/figures/kepler10_raw_bls_periodogram.png)
+- [Kepler-10 c folded light curve](../exoplanet-transit-winter-project/figures/kepler10c_folded_lightcurve.png)
+- [π Mensae BLS periodogram](../exoplanet-transit-winter-project/figures/pi_men_bls_periodogram.png)
+- [π Mensae folded light curve](../exoplanet-transit-winter-project/figures/pi_men_folded_lightcurve.png)
+- [Detrending window comparison](../exoplanet-transit-winter-project/figures/window_tradeoff_comparison.png)
+
+## Transit Detection Results
+
+Notebook 02 investigated detrending methods, Box Least Squares (BLS) transit searches and the effects of detrending-window selection on transit detection.
+
+### Key results include:
+
+| Target | Analysis | Result |
+|---|---|---|
+| Kepler-10 b | BLS transit search | Recovered period of approximately 0.83766 days |
+| π Mensae c | Independent TESS analysis | Recovered period of 6.26734 days, close to the published period |
+| Kepler-10 c | Multiple-planet search | Identified a second candidate signal with a period of approximately 45.27 days |
+
+### Additional investigations included:
+
+- Compared raw and detrended BLS searches.
+- Examined how detrending-window length affects recovered transit depth and detection statistics.
+- Performed odd/even transit and phase-0.5 checks to investigate possible false-positive signals.
+- Tested the robustness of the second Kepler-10 signal using a duration-grid analysis.
+
+Detailed methods, measurements and figures are documented in [Notebook 02 results](../exoplanet-transit-winter-project/docs/notebook_02_results.md)
 
 ## Technologies Used
 
@@ -66,17 +92,18 @@ Lomb–Scargle periodogram
 - Astropy
 - Git and GitHub
 
-## Repository
+## Repository and Documentation
 
-The repository contains the notebooks, analysis figures, project documentation, source code and supporting tests.
+The complete project, including notebooks, analysis scripts, figures and supporting documentation, is maintained in this GitHub repository:
 
-GitHub: https://github.com/ananya-works/exoplanet-transit-winter-project
+"Exoplanet Transit Detection — GitHub Repository" (https://github.com/ananya-works/exoplanet-transit-winter-project)
 
-**Project guide:** [docs/exoplanet_project_guide.pdf](docs/exoplanet_project_guide.pdf)
+Project Documentation
 
-**Notebook 01 results:** [docs/notebook_01_results.md](docs/notebook_01_results.md)
-
-**Work log:** [LOG.md](LOG.md)
+- [Project Guide (PDF)](../exoplanet-transit-winter-project/docs/exoplanet_project_guide.pdf)
+- [Notebook 01 — Results and Analysis](../exoplanet-transit-winter-project/docs/notebook_01_results.md)
+- [Notebook 02 — Results and Analysis](../exoplanet-transit-winter-project/docs/notebook_02_results.md)
+- [Project Work Log](../exoplanet-transit-winter-project/LOG.md)
 
 ---
 
@@ -85,7 +112,7 @@ GitHub: https://github.com/ananya-works/exoplanet-transit-winter-project
 | Week | Theme | You finish with | Notebook | My progress |
 |---|---|---|---|---|
 | 1 | **Foundations** | Python basics, Git, transit physics, a real Kepler light curve, your own target | [00](notebooks/00_python_crash_course.ipynb) · [01](notebooks/01_download_and_plot.ipynb) | Completed |
-| 2 | **Find it** | Detrending + BLS; Kepler-10 b recovered blind; your target searched | [02](notebooks/02_detrend_and_bls.ipynb) | Upcoming |
+| 2 | **Find it** | Detrending + BLS; Kepler-10 b recovered blind; your target searched | [02](notebooks/02_detrend_and_bls.ipynb) | Completed |
 | 3 | **Measure it** | Transit fit, error bars, planet radius compared with literature | [03](notebooks/03_fit_transit_radius.ipynb) | Upcoming |
 | 4 | **Know your limits** | Injection–recovery completeness map, a controlled experiment, final report | [04](notebooks/04_injection_recovery.ipynb) | Upcoming |
 
@@ -98,7 +125,7 @@ The project starts on **Monday 7 December 2026**. All deadlines are **23:59 IST*
 | 1 | 7–13 Dec 2026 | Checkpoint 1: repo created, first light curve plotted, target chosen |
 | 2 | 14–20 Dec 2026 | Checkpoint 2: Kepler-10 b periodogram and folded transit, period recovered |
 | 3 | 21–27 Dec 2026 | Checkpoint 3: planet radius with error bar vs. published value; Methods draft |
-| 4 | 28 Dec 2026 – 11 Jan 2027 | **Final submission (extended to Monday 11 Jan 2027):** repo tagged `v1.0`, report PDF, completeness map |
+| 4 | 28 Dec 2026 – 10 Jan 2027 | **Final submission:** repo tagged `v1.0`, report PDF, completeness map |
 
 Deadline extension: The organisers announced a one-week extension to the final submission deadline. The revised deadline is Monday, 11 January 2027.
 
@@ -114,13 +141,15 @@ section for anyone who can work full-time.
 
 ### Open in Colab (zero install)
 
-| Notebook | Open in Colab |
-|---|---|
-| 00 Python crash course | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ananya-works/exoplanet-transit-winter-project/blob/main/notebooks/00_python_crash_course.ipynb) |
-| 01 Download & plot | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ananya-works/exoplanet-transit-winter-project/blob/main/notebooks/01_download_and_plot.ipynb) |
-| 02 Detrend & BLS | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Nightwings24/exoplanet-transit-winter-project/blob/main/notebooks/02_detrend_and_bls.ipynb) |
-| 03 Fit & radius | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Nightwings24/exoplanet-transit-winter-project/blob/main/notebooks/03_fit_transit_radius.ipynb) |
-| 04 Injection–recovery | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Nightwings24/exoplanet-transit-winter-project/blob/main/notebooks/04_injection_recovery.ipynb) |
+
+| Notebook | Description | Open in colab |
+|---|---|---|
+| 00 | Python Crash Course | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ananya-works/exoplanet-transit-winter-project/blob/main/notebooks/00_python_crash_course.ipynb) |
+| 01 | Download and Plot | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ananya-works/exoplanet-transit-winter-project/blob/main/notebooks/01_download_and_plot.ipynb) |
+| 02 | Detrending and BLS | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ananya-works/exoplanet-transit-winter-project/blob/main/notebooks/02_detrend_and_bls.ipynb) |
+| 03 | Transit Fitting and Radius | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Nightwings24/exoplanet-transit-winter-project/blob/main/notebooks/03_fit_transit_radius.ipynb) |
+| 04 | Injection–Recovery | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Nightwings24/exoplanet-transit-winter-project/blob/main/notebooks/04_injection_recovery.ipynb) |
+
 
 ---
 
